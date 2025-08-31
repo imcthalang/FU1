@@ -20,15 +20,27 @@
   <div class="container my-4">
     <div class="p-4 mb-4 bg-white rounded shadow-sm text-center">
       <h1 class="display-6 fw-bold text-blue">แบบติดตามผล</h1>
-      <h2 class="h3 fw-bold text-pink">กายภาพบำบัด<br><span class="h3 fw-bold text-dark">เพื่อสังคมไทยปลอด </span><span class="h3 fw-bold text-danger">บุหรี่</span></h2>
+      <h2 class="display-6 fw-bold text-pink">กายภาพบำบัด<br><span class="h3 fw-bold text-dark">เพื่อสังคมไทยปลอด </span><span class="h3 fw-bold text-danger">บุหรี่</span></h2>
       <p class="text-muted">งานกายภาพบำบัด กลุ่มงานเวชกรรมฟื้นฟู<br>โรงพยาบาลถลาง จังหวัดภูเก็ต</p>
     </div>
 
+    <!-- Loader -->
+    <div id="loading" class="text-center p-4">
+      <div class="spinner-border text-primary" role="status"></div>
+      <p class="mt-2">กำลังโหลดข้อมูล...</p>
+    </div>
+    
     <!-- Form -->
-    <form id="followupForm" class="row g-3 bg-white p-4 rounded shadow-sm" autocomplete="off">
+    <form id="followupForm" class="row g-3 bg-white p-4 rounded shadow-sm d-none" autocomplete="off">
 
       <input type="hidden" id="userId">
-      <div class="col-md-6">
+	 
+	  <div class="col-md-6">
+        <label class="form-label">ติดตามผล ครั้งที่</label>
+        <input type="text" class="form-control" id="fU" value="3" readonly>
+      </div>
+		
+		<div class="col-md-6">
         <label class="form-label">ชื่อ</label>
         <input type="text" class="form-control" id="firstName" readonly>
       </div>
@@ -70,13 +82,13 @@
         </select>
       </div>
 
-      <!-- แบบประเมินความรุนแรง -->
-      <div id="dependenceAssessment" class="mt-4 d-none">
+      <!-- แบบประเมินความรุนแรงของการติดบุหรี่ -->
+      <div id="dependenceAssessment" class="mt-4">
         <h5 class="fw-bold">ประเมินความรุนแรงของการติดบุหรี่</h5>
 
         <div class="col-md-12">
           <label class="form-label">1. หลังตื่นนอนตอนเช้าคุณสูบบุหรี่มวนแรกเมื่อไหร่</label>
-          <select class="form-select" id="q1">
+          <select class="form-select" id="q1" required>
             <option value="">เลือก</option>
             <option>ภายใน 5 นาที หลังตื่นนอน</option>
             <option>6 - 30 นาที หลังตื่นนอน</option>
@@ -86,8 +98,8 @@
         </div>
 
         <div class="col-md-12 mt-2">
-          <label class="form-label">2. คุณรู้สึกอึดอัดใจเมื่อต้องอยู่ในเขตปลอดบุหรี่หรือไม่</label>
-          <select class="form-select" id="q2">
+          <label class="form-label">2. คุณรู้สึกอึดอัดใจหรือลำบากใจไหมเมื่อต้องอยู่ในเขตปลอดบุหรี่ เช่น ห้องประชุม รถเมล์ ร้านอาหาร ห้องสมุด โรงพยาบาล โรงภาพยนตร์ ห้างสรรพสินค้า</label>
+          <select class="form-select" id="q2" required>
             <option value="">เลือก</option>
             <option>ใช่</option>
             <option>ไม่ใช่</option>
@@ -96,7 +108,7 @@
 
         <div class="col-md-12 mt-2">
           <label class="form-label">3. บุหรี่มวนไหนที่คุณไม่อยากเลิกมากที่สุด</label>
-          <select class="form-select" id="q3">
+          <select class="form-select" id="q3" required>
             <option value="">เลือก</option>
             <option>มวนแรกของวัน</option>
             <option>มวนอื่นๆ</option>
@@ -105,7 +117,7 @@
 
         <div class="col-md-12 mt-2">
           <label class="form-label">4. โดยปกติคุณสูบบุหรี่วันละกี่มวน</label>
-          <select class="form-select" id="q4">
+          <select class="form-select" id="q4" required>
             <option value="">เลือก</option>
             <option>น้อยกว่าหรือเท่ากับ 10 มวน</option>
             <option>11 - 20 มวน</option>
@@ -115,8 +127,8 @@
         </div>
 
         <div class="col-md-12 mt-2">
-          <label class="form-label">5. คุณสูบบุหรี่ภายใน 2-3 ชั่วโมงแรกหลังตื่นนอน มากกว่าเวลาอื่นหรือไม่</label>
-          <select class="form-select" id="q5">
+          <label class="form-label">5. คุณสูบบุหรี่ภายใน 2-3 ชั่วโมงแรกหลังตื่นนอน มากกว่าในช่วงเวลาอื่นของวันหรือไม่</label>
+          <select class="form-select" id="q5" required>
             <option value="">เลือก</option>
             <option>ใช่</option>
             <option>ไม่ใช่</option>
@@ -124,8 +136,8 @@
         </div>
 
         <div class="col-md-12 mt-2">
-          <label class="form-label">6. คุณยังคงสูบบุหรี่แม้จะนอนป่วยอยู่ในโรงพยาบาลหรือไม่</label>
-          <select class="form-select" id="q6">
+          <label class="form-label">6. คุณยังคงสูบบุหรี่ต่อไป แม้คุณจะนอนป่วยอยู่ในโรงพยาบาล นอนอยู่บนเตียงทั้งวัน หรือช่วงเป็นไข้หวัดและมีปัญหาการหายใจ</label>
+          <select class="form-select" id="q6" required>
             <option value="">เลือก</option>
             <option>ใช่</option>
             <option>ไม่ใช่</option>
@@ -134,16 +146,31 @@
       </div>
 
       <div class="col-12 text-center mt-4">
-        <button type="submit" class="btn btn-lg btn-primary">ส่งข้อมูลติดตามผล</button>
+        <button type="button" id="submitBtn" class="btn btn-lg btn-primary">ส่งข้อมูลติดตามผล</button>
       </div>
     </form>
 
-    <!-- Success -->
-    <div id="successMessage" class="d-none text-center p-4 bg-white rounded shadow-sm mt-4">
-      <h3 class="text-success fw-bold">✅ บันทึกการติดตามผลเรียบร้อย</h3>
-      <p>ขอบคุณที่ตอบแบบติดตามผล</p>
+    <!-- Saving Loader -->
+    <div id="saving" class="d-none text-center p-4">
+      <div class="spinner-border text-success" role="status"></div>
+      <p class="mt-2">กำลังบันทึกข้อมูล...</p>
     </div>
+    
+  <!-- Success Message -->
+<div id="successMessage" class="d-none text-center p-4 bg-white rounded shadow-sm mt-4">
+  <h3 class="text-success fw-bold">✅ บันทึกการติดตามผลเรียบร้อย</h3>
+  <p>เราได้รับข้อมูลของท่านแล้ว</p>
+
+  <!-- กล่องแสดงผลการประเมิน -->
+  <div id="dependenceSummary" 
+       class="border rounded p-3 mt-3 bg-light text-dark fw-bold mx-auto"
+       style="max-width: 400px;">
   </div>
+
+  <p>ขอขอบคุณที่ให้ความร่วมมือจนครบ 6 เดือน<br>ขอชื่นชมผู้ที่สามารถเลิกบุหรี่ได้สำเร็จ<br>และขอเป็นกำลังใจให้ทุกคนที่ยังคงพยายาม<br>ลด ละ เลิกบุหรี่อยู่<br>ทุกก้าวของคุณ คือ ก้าวสำคัญสู่<br>สังคมไทยปลอดบุหรี่</p>
+  <p class="fw-semibold">งานกายภาพบำบัด โรงพยาบาลถลาง</p>
+</div>
+ </div>
 
   <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
@@ -152,7 +179,7 @@
 
     async function initLiff() {
       try {
-        await liff.init({ liffId: "2007904397-o7eP51Zq" });
+        await liff.init({ liffId: "2007904397-5wyokBMP" });
 
         if (!liff.isLoggedIn()) {
           liff.login();
@@ -163,21 +190,22 @@
         userId = profile.userId;
         document.getElementById("userId").value = userId;
 
-        // 🔎 ไปค้นชื่อ-นามสกุลจาก Google Sheet
-        fetch("https://script.google.com/macros/s/AKfycbxKvwoVTft5-_xGjM3czNhWqUJ7X-Z-yLSV_z3j8NGjlO2x1mDSlXzkpCunaUHH5YFpdw/exec?userId=" + userId)
+        // 🔎 ไปค้นชื่อ-นามสกุลจาก Google Sheet app script FollowPTcigar
+        fetch("https://script.google.com/macros/s/AKfycbzSZWQ4vPn2uDlMjsRdqwBaaio-UIwML7cmJmDhamy2n8-wqGv23r2m7HwBftM0sC8erg/exec?userId=" + userId)
           .then(res => res.json())
           .then(data => {
             if (data.status === "success") {
               document.getElementById("firstName").value = data.firstName;
               document.getElementById("lastName").value = data.lastName;
+              // ✅ ซ่อน loading และโชว์ฟอร์ม
+              document.getElementById("loading").classList.add("d-none");
+              document.getElementById("followupForm").classList.remove("d-none");
             } else {
               alert("ไม่พบข้อมูลผู้ใช้");
             }
           })
-          .catch(err => alert("เกิดข้อผิดพลาดในการดึงข้อมูลผู้ใช้: " + err.message));
-
+          .catch(err => console.error(err));
       } catch (err) {
-        alert("LIFF init error: " + err.message);
         console.error("LIFF init error", err);
       }
     }
@@ -186,68 +214,194 @@
   </script>
 
   <script>
-    // ดึง userId จาก URL
-    const urlParams = new URLSearchParams(window.location.search);
-    const urlUserId = urlParams.get("userId");
-    if (urlUserId) document.getElementById("userId").value = urlUserId;
+/* ====== ✅ คะแนน & แปลผล Fagerström ====== */
+function scoreDependence() {
+  const mapQ1 = { 
+    'ภายใน 5 นาที หลังตื่นนอน': 3,
+    '6 - 30 นาที หลังตื่นนอน': 2,
+    '31 - 60 นาที หลังตื่นนอน': 1,
+    '60 นาทีขึ้นไป หลังตื่นนอน': 0 
+  };
+  const mapYesNo = { 'ใช่': 1, 'ไม่ใช่': 0 };
+  const mapQ3 = { 'มวนแรกของวัน': 1, 'มวนอื่นๆ': 0 };
+  const mapQ4 = { 
+    'น้อยกว่าหรือเท่ากับ 10 มวน': 0,
+    '11 - 20 มวน': 1,
+    '21 - 30 มวน': 2,
+    'มากกว่า 30 มวนขึ้นไป': 3 
+  };
 
-    // แสดง/ซ่อนแบบประเมิน
-    document.getElementById("wantToQuit").addEventListener("change", function() {
-      const assessment = document.getElementById("dependenceAssessment");
-      if (this.value === "อยาก" || this.value === "ไม่แน่ใจ") {
-        assessment.classList.remove("d-none");
-      } else {
-        assessment.classList.add("d-none");
-      }
-    });
+  const q1=$("#q1").val(),
+        q2=$("#q2").val(),
+        q3=$("#q3").val(),
+        q4=$("#q4").val(),
+        q5=$("#q5").val(),
+        q6=$("#q6").val();
+
+  if(!q1||!q2||!q3||!q4||!q5||!q6) 
+    return { total:null, level:null, advice:null };
+
+  const total=(mapQ1[q1]??0)+(mapYesNo[q2]??0)+(mapQ3[q3]??0)+(mapQ4[q4]??0)+(mapYesNo[q5]??0)+(mapYesNo[q6]??0);
+
+  let level='', advice='';
+  if(total<=3) {
+    level='ไม่นับว่าคุณติดสารนิโคติน';
+    advice= "คุณยังไม่จัดว่าเป็นผู้ที่ติดนิโคติน\n"
+      	 + "คุณสามารถเลิกสูบบุหรี่ได้ด้วยตนเอง\n"
+      	 + "หากคุณเคยพยายามเลิกแล้วไม่สำเร็จ\n"
+       	+ "การใช้พฤติกรรมบำบัด\n"
+		+ "จะช่วยให้คุณเลิกได้ง่ายขึ้น\n"
+       	+ "เช่น การหากิจกรรมทดแทนเมื่ออยากสูบ\n"
+       	+ "หรือการเลี่ยงสถานการณ์ที่กระตุ้นความอยาก";
+  }
+  else if(total<=5) {
+    level='ติดสารนิโคตินระดับปานกลาง';
+    advice= "คุณอยู่ในระดับการติดนิโคตินปานกลาง\n"
+          + "คุณยังสามารถเลิกได้ด้วยตนเอง\n"
+          + "แต่ถ้าคุณเคยล้มเหลว\n"
+		  + "จากความพยายามที่ผ่านมา\n"
+          + "อาจใช้ พฤติกรรมบำบัด ร่วมด้วย\n"
+          + "เช่น การบันทึกสถานการณ์ที่กระตุ้นความอยาก\n"
+          + "การหากิจกรรมอื่นทดแทน\n"
+          + "หรือขอการสนับสนุนจากครอบครัวและเพื่อน\n"
+          ;
+  }
+  else if(total<=7) {
+    level="ติดสารนิโคตินระดับปานกลาง\n"+"และมีแนวโน้มสูงจะพัฒนาเป็นระดับสูง";
+    advice= "คุณมีความเสี่ยงสูง\n"
+          + "ที่จะพัฒนาการติดนิโคตินไปสู่ระดับรุนแรง\n"
+          + "การเลิกสูบบุหรี่ตั้งแต่วันนี้\n"
+          + "จะง่ายกว่าการรอในอนาคต\n"
+          + "หากคุณเคยเลิกด้วยตนเอง\n"
+          + "หรือใช้พฤติกรรมบำบัดแล้วไม่สำเร็จ\n"
+          + "ควร ปรึกษาแพทย์\n" 
+          + "เพื่อขอคำแนะนำและการดูแลที่เหมาะสม\n"
+;
+  }
+  else if(total<=9) {
+    level='ติดสารนิโคตินระดับสูง';
+    advice= "คุณอยู่ในระดับการติดนิโคตินสูง\n"
+          + "ซึ่งต้องใส่ใจและเอาจริงเอาจัง\n"
+          + "กับการเลิกบุหรี่เพื่อสุขภาพที่ดีขึ้น\n"
+          + "การเลิกด้วยตนเอง\n"
+		  + "หรือพึ่งเพียงกำลังใจอาจไม่เพียงพอ\n"
+          + "หากคุณเคยลองใช้พฤติกรรมบำบัด\n"
+		  + "หรือวิธีช่วยเหลืออื่น ๆ แล้ว\n"
+          + "เช่น แผ่นแปะนิโคติน หรือหมากฝรั่งนิโคติน\n"
+          + "แต่ยังไม่สำเร็จ คุณควรพบแพทย์\n"
+          + "เพื่อวางแผนการเลิกบุหรี่ที่เหมาะสมกับคุณ\n"
+          ;
+  }
+  else {
+    level='ติดสารนิโคตินระดับสูงมาก';
+    advice="คุณอยู่ในระดับการติดนิโคตินสูงมาก\n"
+        + "ซึ่งจำเป็นต้องได้รับการช่วยเหลืออย่างจริงจัง\n"
+        + "การเลิกด้วยตนเองหรือพึ่งเพียงกำลังใจอาจไม่เพียงพอ\n"
+        + "หากคุณเคยล้มเหลว แม้จะใช้พฤติกรรมบำบัด\n"
+        + "หรือผลิตภัณฑ์ช่วยเลิกนิโคตินแล้ว\n"
+        + "ควรรีบพบแพทย์หรือผู้เชี่ยวชาญ\n"
+        + "เพื่อรับการดูแลอย่างใกล้ชิดและ\n"
+        + "ใช้การรักษาที่เหมาะสมที่สุด\n";
+  }
+
+  return { total, level, advice };
+}
 
     // Submit form
-    $("#followupForm").on("submit", function(e) {
-      e.preventDefault();
+$("#submitBtn").on("click", function(e) {
+  console.log("=== กดปุ่มแล้ว ===");
+  // ✅ ซ่อนฟอร์ม แล้วโชว์ "กำลังบันทึก"
+  $("#followupForm").addClass("d-none");
+  $("#saving").removeClass("d-none");
+	
+	console.log('Submit clicked');
+ 	console.log('userId:', userId);
 
-      const data = {
-        timestamp: new Date().toLocaleString('th-TH', {
-                  timeZone: 'Asia/Bangkok',
-                  year: 'numeric',
-                  month: '2-digit',
-                  day: '2-digit',
-                  hour: '2-digit',
-                  minute: '2-digit',
-                  second: '2-digit'
-                }),
-        userId: $("#userId").val(),
-        firstName: $("#firstName").val(),
-        lastName: $("#lastName").val(),
-        cigarettesPerDay: $("#cigarettesPerDay").val(),
-        smokingYears: $("#smokingYears").val(),
-        smokingMonths: $("#smokingMonths").val(),
-        quitAttempts: $("#quitAttempts").val(),
-        wantToQuit: $("#wantToQuit").val(),
-        q1: $("#q1").val(),
-        q2: $("#q2").val(),
-        q3: $("#q3").val(),
-        q4: $("#q4").val(),
-        q5: $("#q5").val(),
-        q6: $("#q6").val(),
-      };
+  // ✅ เตรียมข้อมูล
+const result = scoreDependence();
+const data = {
+  userId,
+  timestamp: new Date().toLocaleString('th-TH', {
+      timeZone: 'Asia/Bangkok',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit'
+    }),
+  fU: $("#fU").val(),
+  firstName: $("#firstName").val(),
+  lastName: $("#lastName").val(),
+  cigarettesPerDay: $("#cigarettesPerDay").val(),
+  smokingYears: $("#smokingYears").val(),
+  smokingMonths: $("#smokingMonths").val(),
+  quitAttempts: $("#quitAttempts").val(),
+  wantToQuit: $("#wantToQuit").val(),
+  q1: $("#q1").val(),
+  q2: $("#q2").val(),
+  q3: $("#q3").val(),
+  q4: $("#q4").val(),
+  q5: $("#q5").val(),
+  q6: $("#q6").val()
+};
+	// ✅ ประเมินคะแนนตรงนี้
+  const { total: dependenceScore, level: dependenceLevel, advice: dependenceAdvice } = scoreDependence();
+  data.dependenceScore = dependenceScore;
+  data.dependenceLevel = dependenceLevel;
+  data.dependenceAdvice = dependenceAdvice;
+	// บันทึกข้อมูล BEFollowUpPTCigar
+fetch("https://script.google.com/macros/s/AKfycbzDnvRrfxObN4sppZ6YGcWieZ4EWn8C594hWbsYJV60v1lzu5s71TlK2Mogo3T3CKb_/exec", {
+  method: "POST",
+  headers: { "Content-Type": "application/x-www-form-urlencoded" },
+  body: new URLSearchParams(data)   // 👈 ส่งเป็น form
+})
+.then(res => res.json())
+.then(res => {
+  console.log("POST Response:", res);
+  if (res.status === "success") {
+      // ส่งข้อความ LINE SentLineTHK3M
+      fetch('https://script.google.com/macros/s/AKfycbxUDB-jN1jPoAuIvwlLI02DrpiDtMyhIsTa_cI8gxdXEfSZ7WMSUAbyg07MDONR2TWs/exec', {
+        method: 'POST',
+        body: JSON.stringify({ 
+          userId, 
+		  dependenceScore,
+    	  dependenceLevel,
+          dependenceAdvice
+        })
+      });
 
-      // ส่งไป Google Apps Script (ทำ endpoint แยกสำหรับ followup)
-      fetch("https://script.google.com/macros/s/AKfycbxkVL92IKWHYlF6csmfQCHrbPfW2Cy_MK4pQxZGZW8zIBc0OWX1kLLVhRiJd8MvMXNK/exec", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data)
-      })
-      .then(res => res.json())
-      .then(res => {
-        if (res.status === 'success') {
-          document.getElementById("followupForm").classList.add("d-none");
-          document.getElementById("successMessage").classList.remove("d-none");
-        } else {
-          alert("เกิดข้อผิดพลาด: " + res.message);
-        }
-      })
-      .catch(err => alert("Error: " + err.message));
-    });
+      // ✅ แสดง success + ผลรวมคะแนน
+      showSuccessMessage(result.total, result.level);
+    } else {
+      alert('เกิดข้อผิดพลาด: ' + data.message);
+    }
+  })
+  .catch(err => alert("Error: " + err.message));
+});
+
+
+function showSuccessMessage(dependenceScore, dependenceLevel) {
+  document.getElementById("followupForm").classList.add("d-none");
+  document.getElementById("saving").classList.add("d-none");
+  document.getElementById("successMessage").classList.remove("d-none");
+
+  if (dependenceScore !== null) {
+    document.getElementById("dependenceSummary").innerHTML = `
+      ผลการประเมิน<br>
+      ระดับการติดบุหรี่ (สารนิโคติน)<br>
+      คะแนนของคุณคือ <span class="text-primary">${dependenceScore}/10</span><br>
+      การแปลผล:<br>
+      <span class="text-danger">${dependenceLevel}</span>
+    `;
+  }
+}
+
   </script>
 </body>
 </html>
+
+
+
+
+
